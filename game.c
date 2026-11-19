@@ -38,7 +38,6 @@ void printBoard(){
 void snakeInput(){
     char userInput;
     game:
-    //board[snakeY][snakeX][2] = 0;
     printf("Please input your next move: ");
     scanf("%1c", &userInput);
 
@@ -47,21 +46,37 @@ void snakeInput(){
     case 'a':
         board[snakeY][snakeX][2] = 0;
         snakeX = snakeX - 1;
+        if (board[snakeY][snakeX][2] == 1)
+        {
+            goto die;
+        }
         board[snakeY][snakeX][2] = 2;
         break;
     case 'd':
         board[snakeY][snakeX][2] = 0;
         snakeX = snakeX + 1;
+        if (board[snakeY][snakeX][2] == 1)
+        {
+            goto die;
+        }
         board[snakeY][snakeX][2] = 2;
         break;
     case 's':
         board[snakeY][snakeX][2] = 0;
         snakeY = snakeY + 1;
+        if (board[snakeY][snakeX][2] == 1)
+        {
+            goto die;
+        }
         board[snakeY][snakeX][2] = 2;
         break;
     case 'w':
         board[snakeY][snakeX][2] = 0;
         snakeY = snakeY - 1;
+        if (board[snakeY][snakeX][2] == 1)
+        {
+            goto die;
+        }
         board[snakeY][snakeX][2] = 2;
         break;
     default:
@@ -71,6 +86,9 @@ void snakeInput(){
     printf("\n\n");
     printBoard();
     goto game;
+
+    die:
+    printf("Stupid fuck you hit a wall");
     return;
 }
 
@@ -99,8 +117,8 @@ void startGame(){
 
 int main() {
     srand(time(NULL));
-    snakeY = rand()%16;
-    snakeX = rand()%16;
+    snakeY = rand()%15;
+    snakeX = rand()%15;
     board[snakeY][snakeX][2] = 2; //set snake pos to here
     printf("Hello!\n");
     startGame();
