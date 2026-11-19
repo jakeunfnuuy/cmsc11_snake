@@ -2,6 +2,16 @@
 #include <stdlib.h>
 #include <time.h>
 
+/*
+
+okay so basically how it works is like this
+the first index of board[] is for the y position (it makes more sense this way trust me)
+the second index of the board[] is for the x position
+the third index of the board[] is for what should be in that cell
+right now, 0 means blank, 1 means wall, 2 means head
+
+*/
+
 int board[15][15][3];
 int snakeX, snakeY;
 
@@ -35,18 +45,22 @@ void snakeInput(){
     switch (userInput)
     {
     case 'a':
+        board[snakeY][snakeX][2] = 0;
         snakeX = snakeX - 1;
         board[snakeY][snakeX][2] = 2;
         break;
     case 'd':
+        board[snakeY][snakeX][2] = 0;
         snakeX = snakeX + 1;
         board[snakeY][snakeX][2] = 2;
         break;
     case 's':
+        board[snakeY][snakeX][2] = 0;
         snakeY = snakeY + 1;
         board[snakeY][snakeX][2] = 2;
         break;
     case 'w':
+        board[snakeY][snakeX][2] = 0;
         snakeY = snakeY - 1;
         board[snakeY][snakeX][2] = 2;
         break;
@@ -54,25 +68,6 @@ void snakeInput(){
         break;
     }
 
-    /*
-    if (userInput == 'a')
-    {
-        snakeX = snakeX - 1;
-        board[snakeY][snakeX][2] = 2;
-    } else if (userInput == 'd')
-    {
-        snakeX = snakeX + 1;
-        board[snakeY][snakeX + 1][2] = 2;
-    } else if (userInput == 'w')
-    {
-        snakeY = snakeY - 1;
-        board[snakeY][snakeX][2] = 2;
-    } else if (userInput == 's')
-    {
-        snakeY = snakeY + 1;
-        board[snakeY][snakeX][2] = 2;
-    }
-    */
     printf("\n\n");
     printBoard();
     goto game;
