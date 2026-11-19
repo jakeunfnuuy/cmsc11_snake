@@ -15,7 +15,7 @@ void printBoard(){
                 printf("X ");
             } else if (board[y][x][2] == 2){
                 printf("0 ");
-            } else{
+            } else if (board[y][x][2] == 0){
                 printf("  ");
             }
         }
@@ -28,26 +28,51 @@ void printBoard(){
 void snakeInput(){
     char userInput;
     game:
-    board[snakeY][snakeX][2] = 0;
+    //board[snakeY][snakeX][2] = 0;
     printf("Please input your next move: ");
     scanf("%1c", &userInput);
+
+    switch (userInput)
+    {
+    case 'a':
+        snakeX = snakeX - 1;
+        board[snakeY][snakeX][2] = 2;
+        break;
+    case 'd':
+        snakeX = snakeX + 1;
+        board[snakeY][snakeX][2] = 2;
+        break;
+    case 's':
+        snakeY = snakeY + 1;
+        board[snakeY][snakeX][2] = 2;
+        break;
+    case 'w':
+        snakeY = snakeY - 1;
+        board[snakeY][snakeX][2] = 2;
+        break;
+    default:
+        break;
+    }
+
+    /*
     if (userInput == 'a')
     {
-        snakeX -= 1;
+        snakeX = snakeX - 1;
         board[snakeY][snakeX][2] = 2;
     } else if (userInput == 'd')
     {
-        snakeX += 1;
+        snakeX = snakeX + 1;
         board[snakeY][snakeX + 1][2] = 2;
     } else if (userInput == 'w')
     {
-        snakeY -= 1;
+        snakeY = snakeY - 1;
         board[snakeY][snakeX][2] = 2;
     } else if (userInput == 's')
     {
-        snakeY += 1;
+        snakeY = snakeY + 1;
         board[snakeY][snakeX][2] = 2;
     }
+    */
     printf("\n\n");
     printBoard();
     goto game;
