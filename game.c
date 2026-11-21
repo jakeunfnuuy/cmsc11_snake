@@ -35,6 +35,37 @@ void printBoard(){
     return;
 }
 
+void printMenu(){
+    int menuInput;
+    menu:
+    printf("SNAKE");
+    printf("\n[0] Start");
+    printf("\n[1] Instructions");
+    printf("\n[2] Quit");
+    scanf("%d", &menuInput);
+
+    switch (menuInput)
+    {
+        case 0:
+            startGame();
+            break;
+        case 1:
+            goto instructions;
+            break;
+        case 2:
+            return;
+        default:
+            break;
+    }
+
+    instructions:
+        printf("girl idk just live");
+        scanf("%d");
+        goto menu;
+
+    return;
+}
+
 void snakeInput(){
     char userInput;
     game:
