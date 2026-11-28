@@ -42,7 +42,6 @@ void printBoard(){
     return;
 }
 
-
 void snakeInput(){
     char userInput;
     game:
@@ -58,23 +57,23 @@ void snakeInput(){
         {
             goto die;
         }
-        board[snakeY][snakeX][2] = 5;
+        board[snakeY][snakeX][2] = 4;
         break;
     case 'd':
         board[snakeY][snakeX][2] = 0;
         snakeX = snakeX + 1;
         if (board[snakeY][snakeX][2] == 1)
         {
-            goto die;
+            printGameover();
         }
-        board[snakeY][snakeX][2] = 5;
+        board[snakeY][snakeX][2] = 4;
         break;
     case 's':
         board[snakeY][snakeX][2] = 0;
         snakeY = snakeY + 1;
         if (board[snakeY][snakeX][2] == 1)
         {
-            goto die;
+            printGameover();
         }
         board[snakeY][snakeX][2] = 5;
         break;
@@ -83,7 +82,7 @@ void snakeInput(){
         snakeY = snakeY - 1;
         if (board[snakeY][snakeX][2] == 1)
         {
-            goto die;
+            printGameover;
         }
         board[snakeY][snakeX][2] = 5;
         break;
@@ -155,6 +154,24 @@ void printMenu(){
     return;
 }
 
+void printGameover(){
+    int menuInput;
+    printf("Game over! Do you want to play again?");
+    printf("\n[0] Yes");
+    printf("\n[1] No\n");
+    scanf("%1d", &menuInput);
+
+    switch (menuInput)
+    {
+        case 0:
+            printMenu();
+            break;
+        case 1:;
+            return;
+        default:
+            break;
+    }
+}
 
 int main() {
     srand(time(NULL));
