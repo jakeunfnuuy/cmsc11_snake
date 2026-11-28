@@ -13,7 +13,12 @@ right now, 0 means blank, 1 means wall, 2 means head
 */
 
 int board[15][15][3];
-int snakeX, snakeY;
+int snakeX = 5, snakeY = 7;
+
+void clearConsole(void) {
+    printf("\033[1;1H\033[2J");
+    fflush(stdout);
+}
 
 void printBoard(){
     for (int y = 0; y < 15; y++)
@@ -35,6 +40,7 @@ void printBoard(){
     return;
 }
 
+<<<<<<< HEAD
 void printMenu(){
     int menuInput;
     menu:
@@ -68,6 +74,8 @@ void printMenu(){
     return;
 }
 
+=======
+>>>>>>> 8c9c6f0061ec7ed89efe90df22d00381e2c20764
 void snakeInput(){
     char userInput;
     game:
@@ -116,7 +124,7 @@ void snakeInput(){
         break;
     }
 
-    printf("\n\n");
+    clearConsole();
     printBoard();
     goto game;
 
@@ -128,6 +136,8 @@ void snakeInput(){
 void startGame(){
 
     // INITIALIZE
+
+    board[snakeY][snakeX][2] = 2; //set snake pos to here
 
     for (int y = 0; y < 15; y++)
     {
@@ -143,18 +153,45 @@ void startGame(){
         }
     }
     printBoard();
+    snakeInput();
     return;
     
+}
+
+void printMenu(){
+    int menuInput;
+    menu:
+    printf("SNAKE");
+    printf("\n[0] Start");
+    printf("\n[1] Instructions");
+    printf("\n[2] Quit\n");
+    scanf("%1d", &menuInput);
+
+    switch (menuInput)
+    {
+        case 0:
+            startGame();
+            break;
+        case 1:
+            goto instructions;
+            break;
+        case 2:
+            return;
+        default:
+            break;
+    }
+
+    instructions:
+        printf("girl idk just live\n");
+        goto menu;
+
+    return;
 }
 
 
 int main() {
     srand(time(NULL));
-    snakeY = rand()%15;
-    snakeX = rand()%15;
-    board[snakeY][snakeX][2] = 2; //set snake pos to here
     printf("Hello!\n");
-    startGame();
-    snakeInput();
+    printMenu();
     return 0;
 }
