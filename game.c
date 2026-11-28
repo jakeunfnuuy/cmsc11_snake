@@ -13,7 +13,7 @@ right now, 0 means blank, 1 means wall, 2 means head
 */
 
 int board[15][15][3];
-int snakeX = 5, snakeY = 7;
+int snakeX = 1, snakeY = 1;
 
 void clearConsole(void) {
     printf("\033[1;1H\033[2J");
@@ -27,9 +27,9 @@ void printBoard(){
         {
             if (board[y][x][2] == 1)
             {
-                printf("X ");
-            } else if (board[y][x][2] == 2){
-                printf("0 ");
+                printf("# ");
+            } else if (board[y][x][2] == 4){
+                printf("@ ");
             } else if (board[y][x][2] == 0){
                 printf("  ");
             }
@@ -55,7 +55,7 @@ void snakeInput(){
         {
             goto die;
         }
-        board[snakeY][snakeX][2] = 2;
+        board[snakeY][snakeX][2] = 4;
         break;
     case 'd':
         board[snakeY][snakeX][2] = 0;
@@ -64,7 +64,7 @@ void snakeInput(){
         {
             goto die;
         }
-        board[snakeY][snakeX][2] = 2;
+        board[snakeY][snakeX][2] = 4;
         break;
     case 's':
         board[snakeY][snakeX][2] = 0;
@@ -73,7 +73,7 @@ void snakeInput(){
         {
             goto die;
         }
-        board[snakeY][snakeX][2] = 2;
+        board[snakeY][snakeX][2] = 4;
         break;
     case 'w':
         board[snakeY][snakeX][2] = 0;
@@ -82,7 +82,7 @@ void snakeInput(){
         {
             goto die;
         }
-        board[snakeY][snakeX][2] = 2;
+        board[snakeY][snakeX][2] = 4;
         break;
     default:
         break;
@@ -101,7 +101,7 @@ void startGame(){
 
     // INITIALIZE
 
-    board[snakeY][snakeX][2] = 2; //set snake pos to here
+    board[snakeY][snakeX][2] = 4; //set snake pos to here
 
     for (int y = 0; y < 15; y++)
     {
