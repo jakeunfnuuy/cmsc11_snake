@@ -30,7 +30,7 @@ void printBoard(){
             if (board[y][x][2] == 1)
             {
                 printf("# ");
-            } else if (board[y][x][2] == 4){
+            } else if (board[y][x][2] == 5){
                 printf("@ ");
             } else if (board[y][x][2] == 0){
                 printf("  ");
@@ -76,7 +76,7 @@ void snakeInput(){
         {
             goto die;
         }
-        board[snakeY][snakeX][2] = 4;
+        board[snakeY][snakeX][2] = 5;
         break;
     case 'w':
         board[snakeY][snakeX][2] = 0;
@@ -85,7 +85,7 @@ void snakeInput(){
         {
             goto die;
         }
-        board[snakeY][snakeX][2] = 4;
+        board[snakeY][snakeX][2] = 5;
         break;
     default:
         break;
@@ -96,7 +96,8 @@ void snakeInput(){
     goto game;
 
     die:
-    printf("Stupid fuck you hit a wall");
+    clearConsole();
+    printf("Stupid fuck you hit a wall\nTry again?\n\n");
     return;
 }
 
@@ -105,7 +106,7 @@ void startGame(){
     // INITIALIZE
 
     int snakeX = 1, snakeY = 1;
-    board[snakeY][snakeX][2] = 4; //set snake pos to here
+    board[snakeY][snakeX][2] = 5; //set snake pos to here
 
     for (int y = 0; y < 15; y++)
     {
@@ -128,8 +129,8 @@ void startGame(){
 
 void printMenu(){
     int menuInput;
+    printf("The Snake Game:\nChoose an option:");
     menu:
-    printf("SNAKE");
     printf("\n[0] Start");
     printf("\n[1] Instructions");
     printf("\n[2] Quit\n");
@@ -141,16 +142,14 @@ void printMenu(){
             startGame();
             break;
         case 1:
-            goto instructions;
+            clearConsole();
+            printf("Input using your keyboard \"W, A, S, D\" to control the head of the snake.\nEat the food labeled F.\nAvoid the evil blocks labeled B.\n Once you eat all the food, reach the goal labeled $ to win!\n");
             break;
         case 2:
             return;
         default:
             break;
     }
-
-    instructions:
-        printf("girl idk just live\n");
         goto menu;
 
     return;
@@ -159,7 +158,6 @@ void printMenu(){
 
 int main() {
     srand(time(NULL));
-    printf("Hello!\n");
     printMenu();
     return 0;
 }
