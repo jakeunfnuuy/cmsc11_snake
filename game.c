@@ -11,6 +11,7 @@ the third index of the board[] is for what should be in that cell
 right now, 0 means blank, 1 means wall, 2 means head
 
 u said add a comment i hope this works...
+iyestdfcjuiwretfdshuiref
 
 */
 
@@ -54,7 +55,7 @@ void snakeInput(){
         snakeX = snakeX - 1;
         if (board[snakeY][snakeX][2] == 1)
         {
-            goto die;
+            printGameover();
         }
         board[snakeY][snakeX][2] = 4;
         break;
@@ -81,7 +82,7 @@ void snakeInput(){
         snakeY = snakeY - 1;
         if (board[snakeY][snakeX][2] == 1)
         {
-            printGameover;
+            printGameover();
         }
         board[snakeY][snakeX][2] = 5;
         break;
