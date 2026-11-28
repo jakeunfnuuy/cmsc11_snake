@@ -10,6 +10,8 @@ the second index of the board[] is for the x position
 the third index of the board[] is for what should be in that cell
 right now, 0 means blank, 1 means wall, 2 means head
 
+u said add a comment i hope this works...
+
 */
 
 int board[15][15][3];
