@@ -42,10 +42,12 @@ void printBoard(){
 
 void printGameover(){
     int menuInput;
-    printf("Game over! Do you want to play again?");
+    while ((getchar()) != '\n');
+    printf("\nGame over! Do you want to play again?");
     printf("\n[0] Yes");
     printf("\n[1] No\n");
     scanf("%1d", &menuInput);
+    while ((getchar()) != '\n');
 
     switch (menuInput)
     {
@@ -72,6 +74,7 @@ void snakeInput(){
         if (board[snakeY][snakeX][2] == 1)
         {
             printGameover();
+            return;
         }
         board[snakeY][snakeX][2] = 5;
         break;
@@ -81,6 +84,7 @@ void snakeInput(){
         if (board[snakeY][snakeX][2] == 1)
         {
             printGameover();
+            return;
         }
         board[snakeY][snakeX][2] = 5;
         break;
@@ -90,6 +94,7 @@ void snakeInput(){
         if (board[snakeY][snakeX][2] == 1)
         {
             printGameover();
+            return;
         }
         board[snakeY][snakeX][2] = 5;
         break;
@@ -99,6 +104,7 @@ void snakeInput(){
         if (board[snakeY][snakeX][2] == 1)
         {
             printGameover();
+            return;
         }
         board[snakeY][snakeX][2] = 5;
         break;
@@ -145,6 +151,7 @@ int main() {
     printf("\n[1] Instructions");
     printf("\n[2] Quit\n");
     scanf("%1d", &menuInput);
+    while ((getchar()) != '\n');
 
     switch (menuInput)
     {
@@ -155,7 +162,10 @@ int main() {
             break;
         case 1:
             clearConsole();
-            printf("Input using your keyboard \"W, A, S, D\" to control the head of the snake.\nEat the food labeled F.\nAvoid the evil blocks labeled B.\n Once you eat all the food, reach the goal labeled $ to win!\n");
+            printf("Input using your keyboard \"W, A, S, D\" to control the head of the snake.\nEat the food labeled F.\nAvoid the evil blocks labeled B.\nOnce you eat all the food, reach the goal labeled $ to win!\n\nInput anything to return to menu: ");
+            scanf("%1d", &menuInput);
+            while ((getchar()) != '\n');
+            main();
             break;
         case 2:
             return;
