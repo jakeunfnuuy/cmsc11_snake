@@ -44,7 +44,6 @@ void printBoard(){
 
 void snakeInput(){
     char userInput;
-    game:
     printf("Please input your next move: ");
     scanf("%1c", &userInput);
 
@@ -92,12 +91,8 @@ void snakeInput(){
 
     clearConsole();
     printBoard();
-    goto game;
+    snakeInput();
 
-    die:
-    clearConsole();
-    printf("Stupid fuck you hit a wall\nTry again?\n\n");
-    return;
 }
 
 void startGame(){
@@ -120,39 +115,10 @@ void startGame(){
             
         }
     }
-    printBoard();
-    snakeInput();
     return;
     
 }
 
-void printMenu(){
-    int menuInput;
-    printf("The Snake Game:\nChoose an option:");
-    menu:
-    printf("\n[0] Start");
-    printf("\n[1] Instructions");
-    printf("\n[2] Quit\n");
-    scanf("%1d", &menuInput);
-
-    switch (menuInput)
-    {
-        case 0:
-            startGame();
-            break;
-        case 1:
-            clearConsole();
-            printf("Input using your keyboard \"W, A, S, D\" to control the head of the snake.\nEat the food labeled F.\nAvoid the evil blocks labeled B.\n Once you eat all the food, reach the goal labeled $ to win!\n");
-            break;
-        case 2:
-            return;
-        default:
-            break;
-    }
-        goto menu;
-
-    return;
-}
 
 void printGameover(){
     int menuInput;
@@ -175,6 +141,29 @@ void printGameover(){
 
 int main() {
     srand(time(NULL));
-    printMenu();
+    int menuInput;
+    printf("The Snake Game:\nChoose an option:");
+    printf("\n[0] Start");
+    printf("\n[1] Instructions");
+    printf("\n[2] Quit\n");
+    scanf("%1d", &menuInput);
+
+    switch (menuInput)
+    {
+        case 0:
+            startGame();
+            printBoard();
+            snakeInput();
+            break;
+        case 1:
+            clearConsole();
+            printf("Input using your keyboard \"W, A, S, D\" to control the head of the snake.\nEat the food labeled F.\nAvoid the evil blocks labeled B.\n Once you eat all the food, reach the goal labeled $ to win!\n");
+            break;
+        case 2:
+            return;
+        default:
+            break;
+    }
+
     return 0;
 }
