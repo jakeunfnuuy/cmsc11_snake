@@ -10,9 +10,6 @@ the second index of the board[] is for the x position
 the third index of the board[] is for what should be in that cell
 right now, 0 means blank, 1 means wall, 2 means head
 
-u said add a comment i hope this works...
-iyestdfcjuiwretfdshuiref
-
 */
 
 int board[15][15][3];
@@ -43,6 +40,25 @@ void printBoard(){
     return;
 }
 
+void printGameover(){
+    int menuInput;
+    printf("Game over! Do you want to play again?");
+    printf("\n[0] Yes");
+    printf("\n[1] No\n");
+    scanf("%1d", &menuInput);
+
+    switch (menuInput)
+    {
+        case 0:
+            main();
+            break;
+        case 1:;
+            return;
+        default:
+            break;
+    }
+}
+
 void snakeInput(){
     char userInput;
     printf("Please input your next move: ");
@@ -57,7 +73,7 @@ void snakeInput(){
         {
             printGameover();
         }
-        board[snakeY][snakeX][2] = 4;
+        board[snakeY][snakeX][2] = 5;
         break;
     case 'd':
         board[snakeY][snakeX][2] = 0;
@@ -66,7 +82,7 @@ void snakeInput(){
         {
             printGameover();
         }
-        board[snakeY][snakeX][2] = 4;
+        board[snakeY][snakeX][2] = 5;
         break;
     case 's':
         board[snakeY][snakeX][2] = 0;
@@ -100,7 +116,7 @@ void startGame(){
 
     // INITIALIZE
 
-    int snakeX = 1, snakeY = 1;
+    snakeX = 1, snakeY = 1;
     board[snakeY][snakeX][2] = 5; //set snake pos to here
 
     for (int y = 0; y < 15; y++)
@@ -120,29 +136,10 @@ void startGame(){
     
 }
 
-
-void printGameover(){
-    int menuInput;
-    printf("Game over! Do you want to play again?");
-    printf("\n[0] Yes");
-    printf("\n[1] No\n");
-    scanf("%1d", &menuInput);
-
-    switch (menuInput)
-    {
-        case 0:
-            printMenu();
-            break;
-        case 1:;
-            return;
-        default:
-            break;
-    }
-}
-
 int main() {
     srand(time(NULL));
     int menuInput;
+    clearConsole();
     printf("The Snake Game:\nChoose an option:");
     printf("\n[0] Start");
     printf("\n[1] Instructions");
