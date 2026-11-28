@@ -55,6 +55,8 @@ void printMenu(){
         case 2:
             return;
         default:
+            printf("That's not a valid input!");
+            goto menu;
             break;
     }
 
