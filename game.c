@@ -175,7 +175,7 @@ void snakeInput(){
         {
             if (i == 0)
             {
-                if (snakeBody[0][0] != 0 && snakeBody[0][0] != 0)
+                if (snakeBody[0][0] != 0 && snakeBody[0][1] != 0)
                 {
                     board[snakeBody[0][0]][snakeBody[0][1]][2] = 0;
                 }
@@ -187,11 +187,12 @@ void snakeInput(){
                 snakeBody[0][0] = origY;
             } else {
 
-                if (snakeBody[i][0] != 0 && snakeBody[i][0] != 0)
+                if (snakeBody[i][0] != 0 && snakeBody[i][1] != 0)
                 {
-                    board[snakeBody[i][0]][snakeBody[i][1]][2] = 0;
+                    board[snakeBody[0][0]][snakeBody[0][1]][2] = 0;
                 }
-                board[snakeBody[i - 1][0]][snakeBody[i - 1][0]][2] = 6;
+                
+                board[snakeBody[i - 1][0]][snakeBody[i - 1][1]][2] = 6;
 
                 //remember!
                 snakeBody[i][1] = snakeBody[i - 1][1];
