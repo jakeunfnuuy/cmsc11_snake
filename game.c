@@ -179,7 +179,6 @@ void startGame(){
     // INITIALIZE
 
     snakeX = 1, snakeY = 1;
-    board[snakeY][snakeX][2] = 5; //set snake pos to here
 
     // blank slate, reset everything except the snake position
 
@@ -192,10 +191,16 @@ void startGame(){
             if (y == 0 || y == 14 || x == 0 || x == 14)
             {
                 board[y][x][2] = 1;
+            } else
+            {
+                board[y][x][2] = 0;
             }
+            
             
         }
     }
+
+    board[snakeY][snakeX][2] = 5; //set snake pos to here
 
     // SELECTING MODE DIFFICULTY
 
