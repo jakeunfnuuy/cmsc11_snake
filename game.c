@@ -77,7 +77,6 @@ void printBoard(){
 
 void printGameover(){
     int menuInput;
-    while ((getchar()) != '\n');
     printf("\nGame over! Do you want to play again?");
     printf("\n[0] Yes");
     printf("\n[1] No\n");
@@ -171,35 +170,37 @@ void snakeInput(){
 
     if (snakeLength >= 1)
     {
-        for (int i = 0; i < snakeLength; i++)
+        for (int i = snakeLength; i >= 0; i--)
         {
-            if (i == 0)
+            board[0][0][2] = 1;
+            if (i != 0)
             {
-                if (snakeBody[0][0] != 0 && snakeBody[0][1] != 0)
+                if (snakeBody[i][0] != 0 && snakeBody[i][1] != 0 && i == snakeLength - 1)
                 {
-                    board[snakeBody[0][0]][snakeBody[0][1]][2] = 0;
+                    board[snakeBody[i][0]][snakeBody[i][1]][2] = 0;
                 }
 
-                board[origY][origX][2] = 6; // take the previous position of the head, and move the body there
-
-                // the current position in this iteration will become the previous position in the next iteration
-                snakeBody[0][1] = origX;
-                snakeBody[0][0] = origY;
-            } else {
-
-                if (snakeBody[i][0] != 0 && snakeBody[i][1] != 0)
-                {
-                    board[snakeBody[0][0]][snakeBody[0][1]][2] = 0;
-                }
-                
-                board[snakeBody[i - 1][0]][snakeBody[i - 1][1]][2] = 6;
-
-                //remember!
                 snakeBody[i][1] = snakeBody[i - 1][1];
                 snakeBody[i][0] = snakeBody[i - 1][0];
+
+                board[snakeBody[i][0]][snakeBody[i][1]][2] = 6;
+
+                
+            } else {
+
+                if (snakeBody[0][0] != 0 && snakeBody[0][1] != 0 && i == snakeLength - 1)
+                {
+                    board[snakeBody[0][0]][snakeBody[0][1]][2] = 0;
+                }
+
+                snakeBody[0][1] = origX;
+                snakeBody[0][0] = origY;
+                
+                board[snakeBody[0][0]][snakeBody[0][1]][2] = 6;
+
+                
             }
         }
-        
     }
     
 
@@ -288,13 +289,11 @@ void startGame(){
 
         switch (board[tempY][tempX][2])
         {
-        case 5: // if the selected position has the snake head
-        case 1: // if the selected position has a border block
-            break;
-        
-        default:
+        case 0: // if the selected position is blank
             board[tempY][tempX][2] = 3; // this is a valid spot to place food
             i += 1; //successful adding, increment the for loop
+            break;
+        default:
             break;
         }
 
@@ -316,21 +315,11 @@ void startGame(){
 
             switch (board[tempY][tempX][2])
             {
-            case 5: // if the selected position has the snake head
-                /*do nothing, dont increment the for loop*/
-                break;
-
-            case 1: // if the selected position is somewhere in the border
-                /*do nothing, dont increment the for loop*/
-                break;
-
-            case 3: // if the selected position has food already there
-                /*do nothing, dont increment the for loop*/
-                break;
-            
-            default:
+            case 0: // if the selected position is blank
                 board[tempY][tempX][2] = 2; // this is a valid spot to place a block
                 i += 1; //successful adding, increment the for loop
+                break;
+            default:
                 break;
             }
 
