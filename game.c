@@ -175,7 +175,11 @@ void snakeInput(){
         {
             if (i == 0)
             {
-                board[snakeBody[0][0]][snakeBody[0][1]][2] = 0; // take the previous position of the body, and empty that
+                if (snakeBody[0][0] != 0 && snakeBody[0][0] != 0)
+                {
+                    board[snakeBody[0][0]][snakeBody[0][1]][2] = 0;
+                }
+
                 board[origY][origX][2] = 6; // take the previous position of the head, and move the body there
 
                 // the current position in this iteration will become the previous position in the next iteration
@@ -183,7 +187,10 @@ void snakeInput(){
                 snakeBody[0][0] = origY;
             } else {
 
-                board[snakeBody[i][0]][snakeBody[i][1]][2] = 0; // take the previous position of the i body part and empty that
+                if (snakeBody[i][0] != 0 && snakeBody[i][0] != 0)
+                {
+                    board[snakeBody[i][0]][snakeBody[i][1]][2] = 0;
+                }
                 board[snakeBody[i - 1][0]][snakeBody[i - 1][0]][2] = 6;
 
                 //remember!
