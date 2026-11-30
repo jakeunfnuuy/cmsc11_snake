@@ -36,8 +36,7 @@ Once the user has input their desired amount of food. The game receives both inp
 This version of Snake doesn't have live inputs due to the limitations of C. So the gameplay loop resembles more of that of the movement seen in classic RPG games such as *Pokémon* and *Zelda*
 
 The user is first shown the current state of the play space (or board). They are then prompted to input their next move. <br>
-The input scheme follows the traditional scheme of first person PC games, that being the WASD scheme. Any inputs that are not in the WASD scheme will cause the game to not do anything upon receiving those inputs.<br>
-The user is allowed to queue multiple moves at a time (e.g. inputting "ddsd" will move the snake twice to the right, down once, and the right again in one move).
+The input scheme follows the traditional scheme of first person PC games, that being the WASD scheme. Any inputs that are not in the WASD scheme will cause the game to not do anything upon receiving those inputs.
 
 Whenever the game receives input from the user. It checks if the snakes head will collide with the various objects present in the game.
 
