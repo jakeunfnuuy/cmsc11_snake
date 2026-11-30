@@ -9,6 +9,8 @@ Machine Project 1 - Snake Game
 
 */
 
+int main(void); // so we can use this later
+
 char gameDiff;
 int board[15][15][3];
 int snakeBody[10][2];
@@ -403,7 +405,7 @@ int main() {
             break;
         case 2:
             // end the program
-            return;
+            return 0;
         default:
             clearConsole();
             printf("Invalid Input!\n\n");
