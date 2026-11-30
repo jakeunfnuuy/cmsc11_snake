@@ -181,7 +181,7 @@ void snakeInput(){
 
     if (snakeLength >= 1) // if there are body parts, start tracking
     {
-        for (int i = snakeLength; i >= 0; i--)
+        for (int i = snakeLength; i >= 0; i--) 
         {
             board[0][0][2] = 1; //patch the top left corner so that it remains a wall
 
@@ -189,7 +189,7 @@ void snakeInput(){
             {
                 if (snakeBody[i][0] != 0 && snakeBody[i][1] != 0 && i == snakeLength - 1)
                 {
-                    board[snakeBody[i][0]][snakeBody[i][1]][2] = 0;
+                    board[snakeBody[i][0]][snakeBody[i][1]][2] = 0; 
                 }
 
                 snakeBody[i][1] = snakeBody[i - 1][1];
@@ -294,7 +294,6 @@ void startGame(){
     {
         snakeBody[i][0] = 0;
         snakeBody[i][1] = 0;
-        snakeBody[i][2] = 0;
     }
 
     board[snakeY][snakeX][2] = 5; //set snake pos to here
