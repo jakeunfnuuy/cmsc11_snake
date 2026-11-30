@@ -100,6 +100,7 @@ void printGameover(){
 
 void printWin(){
     int menuInput;
+    gameClear:
     printf("\nCongratulations! You won! Do you want to play again?");
     printf("\n[0] Yes");
     printf("\n[1] No\n");
@@ -114,7 +115,9 @@ void printWin(){
         case 1:;
             return;
         default:
-            break;
+            clearConsole();
+            printf("Invalid Input!\n");
+            goto gameClear;
     }
 }
 
@@ -144,7 +147,6 @@ void snakeInput(){
         case 'd':
             board[snakeY][snakeX][2] = 0;
             snakeX = snakeX + 1;
-            
             break;
         case 'S':
         case 's':
@@ -157,6 +159,7 @@ void snakeInput(){
             snakeY = snakeY - 1;
             break;
         default:
+            printf("Invalid input!\n");
             break;
         }
     }
@@ -180,7 +183,13 @@ void snakeInput(){
     {
         for (int i = snakeLength; i >= 0; i--)
         {
-            board[0][0][2] = 1;
+            board[0][0][2] = 1; //patch the top left corner so that it remains a wall
+
+            if (winState == 0)
+            {
+                board[7][14][2] = 1; //patch the exit tile on consecutive plays
+            }
+
             if (i != 0)
             {
                 if (snakeBody[i][0] != 0 && snakeBody[i][1] != 0 && i == snakeLength - 1)
@@ -342,7 +351,7 @@ void startGame(){
 
     }
 
-    if (gameDiff == 'B') // if we are on hard mode, add obstacle blocks
+    if (gameDiff == 'B' || gameDiff == 'b') // if we are on hard mode, add obstacle blocks
     {
 
         // randomly select amount of blocks to spawn from 5 to 15
