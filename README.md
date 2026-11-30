@@ -89,4 +89,64 @@ This idea is most visible in the `printBoard()` function.
                 printf("  ");
         }
 
+## How does the program work?
 
+### Program Flow
+
+From double clicking the exe file to closing, the program follows this flowchart:
+
+<img width="1920" height="1080" alt="flowchart1" src="https://github.com/user-attachments/assets/06b76f5c-4f2c-41d2-8f62-44ca331bd679"/>
+
+### main()
+The first function run in the program is main(). It simply greets the user and shows them the main menu. After which it prompts them for an input.
+
+- Inputting 1 will bring the user to the instructions menu, where they will be taught how to play the game. Inputting anything after reading the text will return the user to the main menu.
+- Inputting 2 will close the program immediately.
+- Inputting 0 will start the initialization process of the game. And let the user start playing.
+
+### startGame();
+
+Before we talk about this function, we need to define some variables first. At the top of the file, you'll see these variables being defined.
+
+    int snakeX = 1, snakeY = 1;
+    int foodN = 0, snakeLength = 0, winState = 0;
+
+- snakeX and snakeY are the position coordinates of the player, or the snake head, this will be repeatedly accessed and changed in order to actually 'move' the player on the grid
+- foodN refers to the amount of food that will be collected in order to win the game, this is user-defined in the startGame() function, which you will see later
+- snakeLength refers to the current amount of body parts the snake has, a certain block of code in snakeInput() will activate once the player has one body part or more
+- winState refers to whether the snake head has already reached the final goal, in which once this variable is set to 1, the game is in a winstate and will process things differently in snakeInput()
+
+The first part of startGame() follows this flow:
+
+<img width="1920" height="1080" alt="flowchart2" src="https://github.com/user-attachments/assets/cbb99d2b-b0f8-4d66-a66a-f64dc2ebf678" />
+
+First, we set the variables defined earlier to their default values. This way, the values of a previously played game don't go into the next game.
+
+We then prompt the user of which mode they'd like to play, then store their input in gameDiff. Depending whether gameDiff is 'A' or 'B' will activate or deactivate certain blocks later seen in gameStart().
+
+After that, we need to return the play space into a blank state. Using a for loop, we go through every tile on the play space. If the tile is located on the border of the play space. We mark it as so by setting its board[y][x][2] value to 1, representing a border tile. If its not on the border, we empty that tile.
+
+Placing food on the play space follows this flow.
+
+<img width="1920" height="1080" alt="flowchart3" src="https://github.com/user-attachments/assets/c7ff081e-7c2f-4b0c-8925-05fb9e632141" />
+
+We first prompt the user to give us an amount of food they'd like to play the game with, then store that input in foodN. <br>
+We use a for loop to add pieces of food on the play space. First, we select a random spot on the play space. We check the tile if it is a valid spot to place a piece of food where board[y][x][2] == 0, or its empty.
+- if its empty, we place food on that tile, since we successfully added a piece of food, we increment i by one.
+- if something occupies that tile already, we do nothing, i is not incremented since we failed to place a piece of food.
+Once i is equal to foodN, we stop the process of adding food.
+
+Depending on the game mode the user selected, the program may or may not go through the process of adding B obstacle blocks to the play space as well.<br>
+If the user has selected mode A, we skip this process. If the user has selected mode B, we go through with adding B obstacle blocks.
+
+<img width="1920" height="1080" alt="flowchart4" src="https://github.com/user-attachments/assets/3a05dff5-3688-43b1-8197-b97f4ae33643" />
+
+We first continuously generate a random number of blocks to place on the play space (blockN) until its between 5 and 15. We then follow the same process as placing food.<br>
+First, we select a random spot on the play space. We check the tile if it is a valid spot to place an obstacle where board[y][x][2] == 0, or its empty.
+- if its empty, we place an obstacle on that tile, since we successfully added an obstacle, we increment i by one.
+- if something occupies that tile already, we do nothing, i is not incremented since we failed to place an obstacle.
+Once i is equal to blockN, we stop the process of adding obstacles.
+
+At this point of the program, the play space is ready, and simply needs to be read and printed by the program in order for the user to start playing. We move on to the next function in the process:
+
+### printBoard()
