@@ -392,13 +392,40 @@ The program accounts for invalid inputs, does not have case sensitive input vari
     case `A`:
         block;
 
-- In C, excess digits for `scanf()` are not trashed. They are instead queued for the next `scanf()` call. This could cause unintended results should the user type multiple characters before pressing enter. To fix this, an extra line is added after every `scanf()` call.
+- In C, excess digits for `scanf()` are not trashed. They are instead queued for the next `scanf()` call. This could cause unintended results should the user type multiple characters before pressing enter. To fix this, an extra line is added after every `scanf()` call, which is a while loop that does nothing for every character typed in before pressing the enter key which C reads as \n. It essentially flushes whatever excess input was made so that it doesn't get queued.
 
     while ((getchar()) != '\n');
-
-This is a while loop that does nothing for every character typed in before pressing the enter key which C reads as `\n`. It essentially flushes whatever excess input was made so that it doesn't get queued.
 
 
 ### Compiling
 
+The following instructions assumes the user has already installed both GCC and Visual Studio Code.
 
+On Windows:
+- Assume the C/C++ extension for VSC is installed
+1. In VSC, open a folder with `game.c` in it
+2. At the top right corner, click the debug button and select `C/C++: gcc.exe build and debug active file`
+
+On macOS:
+1. In VSC, open a folder with `game.c` in it
+2. Open a terminal and type the following lines:
+    gcc -o game game.c
+    ./game
+
+### Contributions
+
+Cristan Jake Domingo:
+- Foundation for the functions and arrays
+- Difficulty, Food, and Win menus
+- Snake head movement
+- Foundation for the snake body movement
+- Wrote instructions
+- Wrote half the documentation, made flowcharts, and took screenshots
+- Some of the debugging/playtesting
+
+Kali Ronquillo
+- Logic for collision
+- Fixed logic for snake body movement
+- Start and Gameover menus
+- Wrote half the documention
+- Most of the debugging/playtesting
