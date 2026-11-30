@@ -88,6 +88,20 @@ This idea is most visible in the `printBoard()` function.
                 printf("  ");
         }
 
+The snake's body is defined by an integer 2D array variable called `snakeBody[15][2]`
+
+The first index refers to which part of the body we are referring to. 0 being the part directly behind the head and so on. The maximum number is 15, as 10 is the maximum number of food that may spawn, and an additional 5 indexes were added to accomodate for overflow.
+
+The second index refers to the position of each part. 
+  - 0 refers to the Y position of that part
+  - 1 refers to the X position of that part 
+
+This array tells the board where to print the snake's body
+  - `snakeBody[][0]` will be the index for `board[y][][]`
+
+  - `snakeBody[][1]` will be the index for `board[][x][]`
+
+
 ## How does the program work?
 
 ### Program Flow
@@ -300,7 +314,13 @@ The next block of code tracks the body parts of the snake.
         }
     }
 
-*june idk what to write in this part can you do it please thank you wonderful catboy/puppygirl/somethingcreature*
+- This loop runs as many times as there are body parts, determined by the variable called `snakeLength` which updates every time a food is eaten. If `snakeLength < 1`, meaning there are no body parts behind the head, the loop will not start, since there is nothing to move. 
+
+- After inputting a direction, the program finds the position of the tail part and makes that tile blank. This is to make sure the body remains the length that it's supposed to be and doesn't leave behind a trail.
+
+- The body is updated one part at a time from the tail to the front. For each part, it copies the position of the part in front of it, and then moves to that position.
+
+- A separate condition is made for the part directly behind the head. This is where the values `origX` and `origY` are used
 
 The next block of code handles what happens once the user reaches the endstate:
 
@@ -351,10 +371,34 @@ Once the win state has been reached, we stop receiving inputs for the snake head
 To actually be presented with the win screen, all the body parts of the snake must have passed through the end goal. Another way to think about it is that the user wins once the eat all the food, and there are no snake body parts visible on the board anymore.<br>
 To check for this, we scan the entire board for snake body parts. This is done by using the same for loop for initializing. If we scan a tile with a snake body part, we increment `remainingBody` by one. `remainingBody` is the amount of body parts that have not passed through the end goal yet.
 
-        if (remainingBody == 0) // if no body parts are left on the board
-        {
-            printWin();
-            return;
-        }
+    if (remainingBody == 0) // if no body parts are left on the board
+    {
+        printWin();
+        return;
+    }
 
 If we can no longer scan any snake body parts on the board, it means that the whole snake has moved through the end goal, and we can now end the game.
+
+
+### Error handling
+
+The program accounts for invalid inputs, does not have case sensitive input variables, and accounts for excess digits for `scanf()`
+
+- There are four menu screens: `mainMenu:`, `selectMode:`, `printGameover()`, and `printWin()`. These present a list of options from the user to choose from with each option assigned a specific number or character checked by a switch block. In the default case for all of those switch blocks is `printf("Invalid Input!\n");`, and then prompts the user again before proceeding.
+
+- In both `selectMode:` and `snakeInput()`, both uppercase and lowercase characters will be considered. This is achieved by stacking switch cases like so:
+
+    case `a`:
+    case `A`:
+        block;
+
+- In C, excess digits for `scanf()` are not trashed. They are instead queued for the next `scanf()` call. This could cause unintended results should the user type multiple characters before pressing enter. To fix this, an extra line is added after every `scanf()` call.
+
+    while ((getchar()) != '\n');
+
+This is a while loop that does nothing for every character typed in before pressing the enter key which C reads as `\n`. It essentially flushes whatever excess input was made so that it doesn't get queued.
+
+
+### Compiling
+
+

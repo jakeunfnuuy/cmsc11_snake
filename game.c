@@ -13,7 +13,7 @@ int main(void); // so we can use this later
 
 char gameDiff;
 int board[15][15][3];
-int snakeBody[10][2];
+int snakeBody[15][2];
 int snakeX = 1, snakeY = 1;
 int foodN = 0, snakeLength = 0, winState = 0;
 
