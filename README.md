@@ -98,7 +98,7 @@ From double clicking the exe file to closing, the program follows this flowchart
 <img width="1920" height="1080" alt="flowchart1" src="https://github.com/user-attachments/assets/06b76f5c-4f2c-41d2-8f62-44ca331bd679"/>
 
 ### main()
-The first function run in the program is main(). It simply greets the user and shows them the main menu. After which it prompts them for an input.
+The first function run in the program is `main()`. It simply greets the user and shows them the main menu. After which it prompts them for an input.
 
 - Inputting 1 will bring the user to the instructions menu, where they will be taught how to play the game. Inputting anything after reading the text will return the user to the main menu.
 - Inputting 2 will close the program immediately.
@@ -111,12 +111,12 @@ Before we talk about this function, we need to define some variables first. At t
     int snakeX = 1, snakeY = 1;
     int foodN = 0, snakeLength = 0, winState = 0;
 
-- snakeX and snakeY are the position coordinates of the player, or the snake head, this will be repeatedly accessed and changed in order to actually 'move' the player on the grid
-- foodN refers to the amount of food that will be collected in order to win the game, this is user-defined in the startGame() function, which you will see later
-- snakeLength refers to the current amount of body parts the snake has, a certain block of code in snakeInput() will activate once the player has one body part or more
-- winState refers to whether the snake head has already reached the final goal, in which once this variable is set to 1, the game is in a winstate and will process things differently in snakeInput()
+- `snakeX` and `snakeY` are the position coordinates of the player, or the snake head, this will be repeatedly accessed and changed in order to actually 'move' the player on the grid
+- `foodN` refers to the amount of food that will be collected in order to win the game, this is user-defined in the `startGame()` function, which you will see later
+- `snakeLength` refers to the current amount of body parts the snake has, a certain block of code in `snakeInput()` will activate once the player has one body part or more
+- `winState` refers to whether the snake head has already reached the final goal, in which once this variable is set to 1, the game is in a winstate and will process things differently in snakeInput()
 
-The first part of startGame() follows this flow:
+The first part of `startGame()` follows this flow:
 
 <img width="1920" height="1080" alt="flowchart2" src="https://github.com/user-attachments/assets/cbb99d2b-b0f8-4d66-a66a-f64dc2ebf678" />
 
@@ -124,29 +124,117 @@ First, we set the variables defined earlier to their default values. This way, t
 
 We then prompt the user of which mode they'd like to play, then store their input in gameDiff. Depending whether gameDiff is 'A' or 'B' will activate or deactivate certain blocks later seen in gameStart().
 
-After that, we need to return the play space into a blank state. Using a for loop, we go through every tile on the play space. If the tile is located on the border of the play space. We mark it as so by setting its board[y][x][2] value to 1, representing a border tile. If its not on the border, we empty that tile.
+After that, we need to return the play space into a blank state. Using a for loop, we go through every tile on the play space. If the tile is located on the border of the play space. We mark it as so by setting its `board[y][x][2]` value to 1, representing a border tile. If its not on the border, we empty that tile.
 
 Placing food on the play space follows this flow.
 
 <img width="1920" height="1080" alt="flowchart3" src="https://github.com/user-attachments/assets/c7ff081e-7c2f-4b0c-8925-05fb9e632141" />
 
 We first prompt the user to give us an amount of food they'd like to play the game with, then store that input in foodN. <br>
-We use a for loop to add pieces of food on the play space. First, we select a random spot on the play space. We check the tile if it is a valid spot to place a piece of food where board[y][x][2] == 0, or its empty.
+We use a for loop to add pieces of food on the play space. First, we select a random spot on the play space. We check the tile if it is a valid spot to place a piece of food where `board[y][x][2] == 0`, or its empty.
 - if its empty, we place food on that tile, since we successfully added a piece of food, we increment i by one.
 - if something occupies that tile already, we do nothing, i is not incremented since we failed to place a piece of food.
-Once i is equal to foodN, we stop the process of adding food.
+Once `i` is equal to `foodN`, we stop the process of adding food.
 
 Depending on the game mode the user selected, the program may or may not go through the process of adding B obstacle blocks to the play space as well.<br>
 If the user has selected mode A, we skip this process. If the user has selected mode B, we go through with adding B obstacle blocks.
 
 <img width="1920" height="1080" alt="flowchart4" src="https://github.com/user-attachments/assets/3a05dff5-3688-43b1-8197-b97f4ae33643" />
 
-We first continuously generate a random number of blocks to place on the play space (blockN) until its between 5 and 15. We then follow the same process as placing food.<br>
-First, we select a random spot on the play space. We check the tile if it is a valid spot to place an obstacle where board[y][x][2] == 0, or its empty.
+We first continuously generate a random number of blocks to place on the play space (`blockN`) until its between 5 and 15. We then follow the same process as placing food.<br>
+First, we select a random spot on the play space. We check the tile if it is a valid spot to place an obstacle where `board[y][x][2] == 0`, or its empty.
 - if its empty, we place an obstacle on that tile, since we successfully added an obstacle, we increment i by one.
 - if something occupies that tile already, we do nothing, i is not incremented since we failed to place an obstacle.
-Once i is equal to blockN, we stop the process of adding obstacles.
+Once `i` is equal to `blockN`, we stop the process of adding obstacles.
 
 At this point of the program, the play space is ready, and simply needs to be read and printed by the program in order for the user to start playing. We move on to the next function in the process:
 
 ### printBoard()
+
+The `printBoard()` function does what it's called, it prints the current state of the play space on the console for the user to view. This is done by going through every tile on the play space and reading what object should be printed.
+
+<img width="1920" height="1080" alt="flowchart5" src="https://github.com/user-attachments/assets/7fcb8e14-3904-4fc8-aa0e-fb6ec5121b53" />
+
+Following the same for loop as initializing the board, we look at every tile individually. We select what to print based on a switch case statement. Then once all of the objects in the row are printed, we move on to the next row. This goes on until we print the entire board.
+
+    for (int y = 0; y < 15; y++)
+        {
+            for (int x = 0; x < 15; x++)
+            {
+                if (board[y][x][2] == 1) // if the value is 1, its a # border block
+                {
+                        printf("# ");
+                } else if (board[y][x][2] == 2){ // if the value is 2, its a B block
+                        printf("B ");
+                } else if (board[y][x][2] == 3){ // if the value is 3, its an F food piece
+                        printf("F ");
+                } else if (board[y][x][2] == 4){ // if the value is 4, its a $ goal
+                        printf("$ ");
+                } else if (board[y][x][2] == 5){ // if the value is 5, its the @ snake head 
+                        printf("@ ");
+                } else if (board[y][x][2] > 5){ // if the value is greater than 6, its the body parts of the snake
+                        printf("o ");
+                } else if (board[y][x][2] == 0){ // if the value is 0, its empty
+                        printf("  ");
+                }
+            }
+            printf("\n");
+        }
+
+After that, we simply tell the user how much food is still on the board. Once that reaches zero, we tell the user to reach the exit goal.
+
+The board has been printed, the player can see the play space, and now, it's time to start receiving inputs.
+
+### snakeInput()
+
+This function continuously repeats itself until the player reaches a lose state or winstate, that being `printWin()` or `printGameover`.
+
+Lets look at the top of the function:
+
+    startInput:
+
+    char userInput;
+    int origX, origY;
+    
+    origX = snakeX, origY = snakeY;
+
+`startInput` is a label, and using `goto`, we will return to this point of the function every time we receive input from the user. Or in layman's terms, a turn of the game has passed. `return` is only ever called once we reach a lose state or win state, again, that being `printWin()` or `printGameover`.
+
+`userInput` is the input of the user for this move, and will be read to decide which direction to move the snake head towards. this will be seen in a switch case statement later.
+`origX` and `origY` are saved as the original position of the snake head before the user input is processed. Or, just where the head was before it moved in this turn. We need this value to track the snake body, explained later.
+
+    printf("Please input your next move: ");
+        scanf("%1c", &userInput);
+        while ((getchar()) != '\n');
+
+    if (winState != 1){
+        switch (userInput)
+        {
+        case 'A':
+        case 'a':
+            board[snakeY][snakeX][2] = 0;
+            snakeX = snakeX - 1; // move the snake head to the left
+            break;
+        case 'D':
+        case 'd':
+            board[snakeY][snakeX][2] = 0;
+            snakeX = snakeX + 1; // move the snake head to the right
+            
+            break;
+        case 'S':
+        case 's':
+            board[snakeY][snakeX][2] = 0;
+            snakeY = snakeY + 1; // move the snake head down
+            break;
+        case 'W':
+        case 'w':
+            board[snakeY][snakeX][2] = 0;
+            snakeY = snakeY - 1; // move the snake head up
+            break;
+        default:
+            break;
+        }
+    }
+
+In this block of code, we prompt the user for their next move. Following the WASD scheme, we use a switch case to modify the value of `snakeX` and `snakeY`.<br>
+Note: for moving up and down, remember that in this version of snake, Y increases going downwards. Hence, why we increase `snakeY` to go down, and decrease `snakeY` to go up.
