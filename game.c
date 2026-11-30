@@ -271,6 +271,7 @@ void startGame(){
     snakeX = 1, snakeY = 1;
     snakeLength = 0;
     winState = 0;
+    
 
     // blank slate, reset everything except the snake position
 
@@ -290,6 +291,15 @@ void startGame(){
             
             
         }
+    }
+
+    // reset the snake body
+
+    for (int i = 0; i < 10; i++)
+    {
+        snakeBody[i][0] = 0;
+        snakeBody[i][1] = 0;
+        snakeBody[i][2] = 0;
     }
 
     board[snakeY][snakeX][2] = 5; //set snake pos to here
