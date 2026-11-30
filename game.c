@@ -185,11 +185,6 @@ void snakeInput(){
         {
             board[0][0][2] = 1; //patch the top left corner so that it remains a wall
 
-            if (winState == 0)
-            {
-                board[7][14][2] = 1; //patch the exit tile on consecutive plays
-            }
-
             if (i != 0)
             {
                 if (snakeBody[i][0] != 0 && snakeBody[i][1] != 0 && i == snakeLength - 1)
