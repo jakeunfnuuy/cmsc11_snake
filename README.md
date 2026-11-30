@@ -131,13 +131,19 @@ Before we talk about this function, we need to define some variables first. At t
 
 The first part of `startGame()` follows this flow:
 
-<img width="1920" height="1080" alt="flowchart2" src="https://github.com/user-attachments/assets/cbb99d2b-b0f8-4d66-a66a-f64dc2ebf678" />
+<img width="1920" height="1080" alt="flowchart2" src="https://github.com/user-attachments/assets/453f4871-8429-44e1-b97f-634ef6831713" />
 
 First, we set the variables defined earlier to their default values. This way, the values of a previously played game don't go into the next game.
 
 We then prompt the user of which mode they'd like to play, then store their input in gameDiff. Depending whether gameDiff is 'A' or 'B' will activate or deactivate certain blocks later seen in gameStart().
 
 After that, we need to return the play space into a blank state. Using a for loop, we go through every tile on the play space. If the tile is located on the border of the play space. We mark it as so by setting its `board[y][x][2]` value to 1, representing a border tile. If its not on the border, we empty that tile.
+
+We now need to reset the values in `snakeBody[]`, not doing this will cause snake body parts from a previous game to spawn into a new game.
+
+<img width="1920" height="1080" alt="flowchart2 5" src="https://github.com/user-attachments/assets/84713ebf-29cd-46bd-a031-62a3d3d64841" />
+
+Using a simple for loop, we reset every value in this array to 0.
 
 Placing food on the play space follows this flow.
 
@@ -279,12 +285,12 @@ The next block of code is our collision logic, this checks what the snake head i
 
 The next block of code tracks the body parts of the snake.
 
-    if (snakeLength >= 1) // if there are body parts, start tracking
+    if (snakeLength >= 1) // if there are body parts, start tracking, if not, dont run anything here
     {
-        for (int i = snakeLength; i >= 0; i--)
+        for (int i = snakeLength; i >= 0; i--) // do this for every available body part
         {
             board[0][0][2] = 1;
-            if (i != 0)
+            if (i != 0) // the other body parts
             {
                 if (snakeBody[i][0] != 0 && snakeBody[i][1] != 0 && i == snakeLength - 1)
                 {
@@ -297,7 +303,7 @@ The next block of code tracks the body parts of the snake.
                 board[snakeBody[i][0]][snakeBody[i][1]][2] = 6;
 
                 
-            } else {
+            } else { // the body part closest to the head
 
                 if (snakeBody[0][0] != 0 && snakeBody[0][1] != 0 && i == snakeLength - 1)
                 {
@@ -314,7 +320,7 @@ The next block of code tracks the body parts of the snake.
         }
     }
 
-- This loop runs as many times as there are body parts, determined by the variable called `snakeLength` which updates every time a food is eaten. If `snakeLength < 1`, meaning there are no body parts behind the head, the loop will not start, since there is nothing to move. 
+This loop runs as many times as there are body parts, determined by the variable called `snakeLength` which updates every time a food is eaten. If `snakeLength < 1`, meaning there are no body parts behind the head, the loop will not start, since there is nothing to move. 
 
 - After inputting a direction, the program finds the position of the tail part and makes that tile blank. This is to make sure the body remains the length that it's supposed to be and doesn't leave behind a trail.
 
@@ -380,7 +386,7 @@ To check for this, we scan the entire board for snake body parts. This is done b
 If we can no longer scan any snake body parts on the board, it means that the whole snake has moved through the end goal, and we can now end the game.
 
 
-### Error handling
+## Error handling
 
 The program accounts for invalid inputs, does not have case sensitive input variables, and accounts for excess digits for `scanf()`
 
@@ -388,16 +394,15 @@ The program accounts for invalid inputs, does not have case sensitive input vari
 
 - In both `selectMode:` and `snakeInput()`, both uppercase and lowercase characters will be considered. This is achieved by stacking switch cases like so:
 
-    case `a`:
-    case `A`:
-        block;
+      case 'a':
+      case 'A':
+          //block of code goes here;
 
 - In C, excess digits for `scanf()` are not trashed. They are instead queued for the next `scanf()` call. This could cause unintended results should the user type multiple characters before pressing enter. To fix this, an extra line is added after every `scanf()` call, which is a while loop that does nothing for every character typed in before pressing the enter key which C reads as \n. It essentially flushes whatever excess input was made so that it doesn't get queued.
 
-    while ((getchar()) != '\n');
+      while ((getchar()) != '\n');
 
-
-### Compiling
+## Compiling - Application Manual
 
 The following instructions assumes the user has already installed both GCC and Visual Studio Code.
 
@@ -412,9 +417,9 @@ On macOS:
     gcc -o game game.c
     ./game
 
-### Contributions
+## Contributions
 
-Cristan Jake Domingo:
+**Cristan Jake Domingo:**
 - Foundation for the functions and arrays
 - Difficulty, Food, and Win menus
 - Snake head movement
@@ -423,9 +428,14 @@ Cristan Jake Domingo:
 - Wrote half the documentation, made flowcharts, and took screenshots
 - Some of the debugging/playtesting
 
-Kali Ronquillo
+**Kali Ronquillo:**
 - Logic for collision
-- Fixed logic for snake body movement
+- Fixed and polished logic for snake body movement
 - Start and Gameover menus
 - Wrote half the documention
 - Most of the debugging/playtesting
+
+---
+
+*This project was submitted on November 30, 2026*<br>
+*You made it to the end! Thanks for reading :3*
