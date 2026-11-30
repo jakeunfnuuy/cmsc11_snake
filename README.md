@@ -202,6 +202,8 @@ Lets look at the top of the function:
 `userInput` is the input of the user for this move, and will be read to decide which direction to move the snake head towards. this will be seen in a switch case statement later.
 `origX` and `origY` are saved as the original position of the snake head before the user input is processed. Or, just where the head was before it moved in this turn. We need this value to track the snake body, explained later.
 
+This next block of code is the game's input handler:
+
     printf("Please input your next move: ");
         scanf("%1c", &userInput);
         while ((getchar()) != '\n');
@@ -237,3 +239,122 @@ Lets look at the top of the function:
 
 In this block of code, we prompt the user for their next move. Following the WASD scheme, we use a switch case to modify the value of `snakeX` and `snakeY`.<br>
 Note: for moving up and down, remember that in this version of snake, Y increases going downwards. Hence, why we increase `snakeY` to go down, and decrease `snakeY` to go up.
+
+The next block of code is our collision logic, this checks what the snake head is actually moving towards, and whether we should end the game, or do something else.
+
+    // COLLISION LOGIC
+
+    if (board[snakeY][snakeX][2] == 1 || board[snakeY][snakeX][2] == 2 || board[snakeY][snakeX][2] == 6) // if the thing you are running into is a block or snake body, die
+        {
+            printGameover();
+            return;
+    } else if (board[snakeY][snakeX][2] == 3) // if you are running into food, eat it
+    {
+            foodN -= 1;
+            snakeLength += 1;
+    } else if (board[snakeY][snakeX][2] == 4) // if you are running into the goal, activate the winstate
+    {
+            winState = 1;
+    }
+
+- Running into a border tile, a B obstacle tile, or tile occupied by the snake's body. We stop looping `snakeInput()` and end the game with a loss.
+
+- Running into a piece of food consumes it, and increases `snakeLength` by one, spawning a new body part, and bringing the user closer to the win state.
+
+- Running into the end goal (created once the user has eaten all the food) will activate the win state, and the game will stop reading inputs from the user and start behaving differently.
+
+The next block of code tracks the body parts of the snake.
+
+    if (snakeLength >= 1) // if there are body parts, start tracking
+    {
+        for (int i = snakeLength; i >= 0; i--)
+        {
+            board[0][0][2] = 1;
+            if (i != 0)
+            {
+                if (snakeBody[i][0] != 0 && snakeBody[i][1] != 0 && i == snakeLength - 1)
+                {
+                    board[snakeBody[i][0]][snakeBody[i][1]][2] = 0;
+                }
+
+                snakeBody[i][1] = snakeBody[i - 1][1];
+                snakeBody[i][0] = snakeBody[i - 1][0];
+
+                board[snakeBody[i][0]][snakeBody[i][1]][2] = 6;
+
+                
+            } else {
+
+                if (snakeBody[0][0] != 0 && snakeBody[0][1] != 0 && i == snakeLength - 1)
+                {
+                    board[snakeBody[0][0]][snakeBody[0][1]][2] = 0;
+                }
+
+                snakeBody[0][1] = origX;
+                snakeBody[0][0] = origY;
+                
+                board[snakeBody[0][0]][snakeBody[0][1]][2] = 6;
+
+                
+            }
+        }
+    }
+
+*june idk what to write in this part can you do it please thank you wonderful catboy/puppygirl/somethingcreature*
+
+The next block of code handles what happens once the user reaches the endstate:
+
+    if (foodN == 0) // if the food is all eaten, create the goal
+        {
+            board[7][14][2] = 4;
+        }
+    
+    if (winState == 0) // if the winstate hasnt been reached yet, continue drawing the head
+    {
+        board[snakeY][snakeX][2] = 5;
+        clearConsole();
+        printBoard();
+    } else if (winState == 1) // if the winstate has been activated, stop drawing the head
+    {
+        clearConsole();
+        printBoard();
+
+        int remainingBody = 0;
+        // scan every tile if there are body parts
+        for (int y = 0; y < 15; y++)
+        {
+            for (int x = 0; x < 15; x++)
+            {
+                if (board[y][x][2] == 6)
+                {
+                    remainingBody += 1;
+                }
+                
+            }
+            
+        }
+
+        if (remainingBody == 0) // if no body parts are left on the board
+        {
+            printWin();
+            return;
+        }
+
+        // printf("Remaining Body = %d", remainingBody);
+    }
+
+Once all the food on the board has been eaten, the end goal spawns, and the user can activate the win state.
+
+If the win state has not been reached yet, we continue receiving inputs for the snake head, and continue drawing it on the board.
+
+Once the win state has been reached, we stop receiving inputs for the snake head, and we dont draw it on the board. At this point, the game becomes a slideshow before it presents with the congratulations screen.<br>
+To actually be presented with the win screen, all the body parts of the snake must have passed through the end goal. Another way to think about it is that the user wins once the eat all the food, and there are no snake body parts visible on the board anymore.<br>
+To check for this, we scan the entire board for snake body parts. This is done by using the same for loop for initializing. If we scan a tile with a snake body part, we increment `remainingBody` by one. `remainingBody` is the amount of body parts that have not passed through the end goal yet.
+
+        if (remainingBody == 0) // if no body parts are left on the board
+        {
+            printWin();
+            return;
+        }
+
+If we can no longer scan any snake body parts on the board, it means that the whole snake has moved through the end goal, and we can now end the game.
