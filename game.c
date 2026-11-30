@@ -4,10 +4,8 @@
 
 /*
 
-okay so basically how it works is like this
-the first index of board[] is for the y position (it makes more sense this way trust me)
-the second index of the board[] is for the x position
-the third index of the board[] is for what should be in that cell
+Machine Project 1 - Snake Game
+
 
 */
 
@@ -15,7 +13,7 @@ char gameDiff;
 int board[15][15][3];
 int snakeBody[10][2];
 int snakeX = 1, snakeY = 1;
-int foodN = 0, snakeLength = 0;
+int foodN = 0, snakeLength = 0, winState = 0;
 
 void clearConsole(void) {
     printf("\033[1;1H\033[2J");
@@ -77,7 +75,30 @@ void printBoard(){
 
 void printGameover(){
     int menuInput;
+    gameOver:
     printf("\nGame over! Do you want to play again?");
+    printf("\n[0] Yes");
+    printf("\n[1] No\n");
+    scanf("%1d", &menuInput);
+    while ((getchar()) != '\n');
+
+    switch (menuInput)
+    {
+        case 0:
+            main();
+            break;
+        case 1:;
+            return;
+        default:
+            clearConsole();
+            printf("Invalid Input!\n");
+            goto gameOver;
+    }
+}
+
+void printWin(){
+    int menuInput;
+    printf("\nCongratulations! You won! Do you want to play again?");
     printf("\n[0] Yes");
     printf("\n[1] No\n");
     scanf("%1d", &menuInput);
@@ -100,7 +121,6 @@ void snakeInput(){
     startInput:
 
     char userInput;
-    int tempX = 0, tempY = 0;
     int origX, origY;
     
     origX = snakeX, origY = snakeY;
@@ -110,65 +130,51 @@ void snakeInput(){
     scanf("%1c", &userInput);
     while ((getchar()) != '\n');
 
-    switch (userInput)
-    {
-    case 'a':
-        board[snakeY][snakeX][2] = 0;
-        snakeX = snakeX - 1;
-        if (board[snakeY][snakeX][2] == 1 || board[snakeY][snakeX][2] == 2 || board[snakeY][snakeX][2] == 6) // if the thing you are running into is a block, die
+    if (winState != 1){
+        switch (userInput)
         {
-            printGameover();
-            return;
-        } else if (board[snakeY][snakeX][2] == 3) // if you are running into food, eat it
-        {
-            foodN -= 1;
-            snakeLength += 1;
+        case 'A':
+        case 'a':
+            board[snakeY][snakeX][2] = 0;
+            snakeX = snakeX - 1;
+            break;
+        case 'D':
+        case 'd':
+            board[snakeY][snakeX][2] = 0;
+            snakeX = snakeX + 1;
+            
+            break;
+        case 'S':
+        case 's':
+            board[snakeY][snakeX][2] = 0;
+            snakeY = snakeY + 1;
+            break;
+        case 'W':
+        case 'w':
+            board[snakeY][snakeX][2] = 0;
+            snakeY = snakeY - 1;
+            break;
+        default:
+            break;
         }
-        break;
-    case 'd':
-        board[snakeY][snakeX][2] = 0;
-        snakeX = snakeX + 1;
-        if (board[snakeY][snakeX][2] == 1 || board[snakeY][snakeX][2] == 2 || board[snakeY][snakeX][2] == 6) // if the thing you are running into is a block, die
-        {
-            printGameover();
-            return;
-        } else if (board[snakeY][snakeX][2] == 3) // if you are running into food, eat it
-        {
-            foodN -= 1;
-            snakeLength += 1;
-        };
-        break;
-    case 's':
-        board[snakeY][snakeX][2] = 0;
-        snakeY = snakeY + 1;
-        if (board[snakeY][snakeX][2] == 1 || board[snakeY][snakeX][2] == 2 || board[snakeY][snakeX][2] == 6) // if the thing you are running into is a block, die
-        {
-            printGameover();
-            return;
-        } else if (board[snakeY][snakeX][2] == 3) // if you are running into food, eat it
-        {
-            foodN -= 1;
-            snakeLength += 1;
-        };
-        break;
-    case 'w':
-        board[snakeY][snakeX][2] = 0;
-        snakeY = snakeY - 1;
-        if (board[snakeY][snakeX][2] == 1 || board[snakeY][snakeX][2] == 2 || board[snakeY][snakeX][2] == 6) // if the thing you are running into is a block, die
-        {
-            printGameover();
-            return;
-        } else if (board[snakeY][snakeX][2] == 3) // if you are running into food, eat it
-        {
-            foodN -= 1;
-            snakeLength += 1;
-        };
-        break;
-    default:
-        break;
     }
 
-    if (snakeLength >= 1)
+    // COLLISION LOGIC
+
+    if (board[snakeY][snakeX][2] == 1 || board[snakeY][snakeX][2] == 2 || board[snakeY][snakeX][2] == 6) // if the thing you are running into is a block, die
+        {
+            printGameover();
+            return;
+    } else if (board[snakeY][snakeX][2] == 3) // if you are running into food, eat it
+    {
+            foodN -= 1;
+            snakeLength += 1;
+    } else if (board[snakeY][snakeX][2] == 4) // if you are running into the goal, activate the winstate
+    {
+            winState = 1;
+    }
+
+    if (snakeLength >= 1) // if there are body parts, start tracking
     {
         for (int i = snakeLength; i >= 0; i--)
         {
@@ -202,17 +208,47 @@ void snakeInput(){
             }
         }
     }
-    
 
     if (foodN == 0) // if the food is all eaten, create the goal
     {
         board[7][14][2] = 4;
     }
-
-    board[snakeY][snakeX][2] = 5;
     
-    clearConsole();
-    printBoard();
+    if (winState == 0) // if the winstate hasnt been reached yet, continue drawing the head
+    {
+        board[snakeY][snakeX][2] = 5;
+        clearConsole();
+        printBoard();
+    } else if (winState == 1) // if the winstate has been activated, stop drawing the head
+    {
+        clearConsole();
+        printBoard();
+
+        int remainingBody = 0;
+        // scan every tile if there are body parts
+        for (int y = 0; y < 15; y++)
+        {
+            for (int x = 0; x < 15; x++)
+            {
+                if (board[y][x][2] == 6)
+                {
+                    remainingBody += 1;
+                }
+                
+            }
+            
+        }
+
+        if (remainingBody == 0) // if no body parts are left on the board
+        {
+            printWin();
+            return;
+        }
+
+        // printf("Remaining Body = %d", remainingBody);
+    }
+
+    
     goto startInput;
 
 }
@@ -223,6 +259,7 @@ void startGame(){
 
     snakeX = 1, snakeY = 1;
     snakeLength = 0;
+    winState = 0;
 
     // blank slate, reset everything except the snake position
 
@@ -257,15 +294,18 @@ void startGame(){
     switch (gameDiff)
     {
     case 'A':
+    case 'a':
         printf("Easy mode selected!\n");
         break;
 
     case 'B':
+    case 'b':
         printf("Difficult mode selected!\n");
         break;
     
     default:
-        printf("Invalid input!\n\n");
+        clearConsole();
+        printf("Invalid input!\n");
         goto selectMode;
     }
 
@@ -284,8 +324,8 @@ void startGame(){
 
     for (int i = 0; i < foodN;)
     {
-        tempX = rand() % 16;
-        tempY = rand() % 16;
+        tempX = rand() % 15;
+        tempY = rand() % 15;
 
         switch (board[tempY][tempX][2])
         {
@@ -294,15 +334,18 @@ void startGame(){
             i += 1; //successful adding, increment the for loop
             break;
         default:
+            // do nothing
             break;
         }
 
     }
 
-    if (gameDiff == 'B')
+    if (gameDiff == 'B') // if we are on hard mode, add obstacle blocks
     {
+
+        // randomly select amount of blocks to spawn from 5 to 15
         int blockN = 0;
-        while (blockN < 5 || blockN > 15)
+        while (blockN < 5 || blockN > 15) // if we generate a number not in 5 to 15, generate a new number until it does
         {
             blockN = rand() % 16;
         }
@@ -310,8 +353,8 @@ void startGame(){
 
         for (int i = 0; i < blockN;)
         {
-            tempX = rand() % 16;
-            tempY = rand() % 16;
+            tempX = rand() % 15;
+            tempY = rand() % 15;
 
             switch (board[tempY][tempX][2])
             {
@@ -320,6 +363,7 @@ void startGame(){
                 i += 1; //successful adding, increment the for loop
                 break;
             default:
+                // do nothing, dont increment the for loop
                 break;
             }
 
@@ -335,6 +379,7 @@ int main() {
     srand(time(NULL)); // sets random seed
     int menuInput;
     clearConsole();
+    mainMenu:
     printf("The Snake Game:\nChoose an option:");
     printf("\n[0] Start");
     printf("\n[1] Instructions");
@@ -357,9 +402,12 @@ int main() {
             main();
             break;
         case 2:
+            // end the program
             return;
         default:
-            break;
+            clearConsole();
+            printf("Invalid Input!\n\n");
+            goto mainMenu;
     }
 
     return 0;
